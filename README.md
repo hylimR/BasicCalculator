@@ -1,37 +1,63 @@
-## Welcome to GitHub Pages
+# Ideagen Calculator
 
-You can use the [editor on GitHub](https://github.com/hylimR/calculator/edit/master/README.md) to maintain and preview the content for your website in Markdown files.
+A C# console application that evaluates mathematical expressions using two different strategies: Recursion and Stack-based evaluation.
 
-Whenever you commit to this repository, GitHub Pages will run [Jekyll](https://jekyllrb.com/) to rebuild the pages in your site, from the content in your Markdown files.
+## Features
 
-### Markdown
+- **Basic Operations**: Supports addition (`+`), subtraction (`-`), multiplication (`*`), and division (`/`).
+- **Parentheses**: Handles nested parentheses `(` `)` for operation precedence.
+- **Decimal Support**: Can calculate expressions involving decimal numbers.
+- **Dual Strategies**:
+  - **Recursion**: Evaluates expressions by breaking them down into smaller sub-expressions recursively.
+  - **Stack**: Evaluates expressions using a stack-based approach (Shunting-yard algorithm concept).
 
-Markdown is a lightweight and easy-to-use syntax for styling your writing. It includes conventions for
+## Getting Started
 
-```markdown
-Syntax highlighted code block
+### Prerequisites
 
-# Header 1
-## Header 2
-### Header 3
+- .NET SDK (Compatible with C# console applications)
 
-- Bulleted
-- List
+### Running the Application
 
-1. Numbered
-2. List
+1. Clone the repository.
+2. Navigate to the project directory.
+3. Run the application using `dotnet run` or by building the solution and executing the binary.
 
-**Bold** and _Italic_ and `Code` text
-
-[Link](url) and ![Image](src)
+```bash
+dotnet run --project .
 ```
 
-For more details see [GitHub Flavored Markdown](https://guides.github.com/features/mastering-markdown/).
+### Usage
 
-### Jekyll Themes
+Upon running, the application will:
 
-Your Pages site will use the layout and styles from the Jekyll theme you have selected in your [repository settings](https://github.com/hylimR/calculator/settings). The name of this theme is saved in the Jekyll `_config.yml` configuration file.
+1.  Read and evaluate expressions from `sample_expressions.txt` if the file exists.
+2.  Enter an interactive mode where you can type expressions.
 
-### Support or Contact
+**Input Format:**
+Expressions must be space-delimited. Each operand and operator must be separated by a space.
 
-Having trouble with Pages? Check out our [documentation](https://help.github.com/categories/github-pages-basics/) or [contact support](https://github.com/contact) and we’ll help you sort it out.
+**Example:**
+
+```
+1 + 2 * ( 3 + 4 )
+```
+
+**Output:**
+
+The program displays the result calculated by both the Recursion and Stack implementations.
+
+```
+Recursion : 1 + 2 * ( 3 + 4 ) = 15
+Stack : 1 + 2 * ( 3 + 4 ) = 15
+```
+
+Type `STOP` to exit the application.
+
+## Project Structure
+
+- `Program.cs`: Main entry point. Handles user input and file reading.
+- `Calculator.cs`: Abstract base class defining the `Calculator` interface and common validation logic.
+- `RecursionCalculator.cs`: Implementation using recursive logic.
+- `StackCalculator.cs`: Implementation using stack-based logic.
+- `sample_expressions.txt`: A text file containing sample expressions to be evaluated on startup.
